@@ -2666,10 +2666,25 @@ function logMedia(text) {
 
 function mediaGate(action) {
   const now = Date.now();
-  const duplicate = now - lastMediaAct < 450;
-  logMedia(action + (duplicate ? "  (ignored: same press)" : ""));
-  if (duplicate) return false;
+  const gap = now - lastMediaAct;
+
+  /* Under 150ms = the phone sent two events for ONE physical press: ignore */
+  if (gap < 150) {
+    logMedia(action + "  (ignored: same press)");
+    return false;
+  }
+
+  /* 150-700ms after the previous press = DOUBLE PRESS: open Voice DJ */
+  if (gap < 700) {
+    lastMediaAct = 0;
+    logMedia(action + "  (DOUBLE PRESS -> Voice DJ)");
+    if (!isListening) startHybridVoiceDj(false);
+    return false;
+  }
+
+  /* Single press: act immediately (no delay) */
   lastMediaAct = now;
+  logMedia(action);
   return true;
 }
 
