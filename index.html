@@ -399,7 +399,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 .play { width:52px; height:52px; font-size:calc(21px * var(--font-scale)); transition:transform 0.2s ease, box-shadow 0.2s ease; }
 .play:hover { transform:scale(1.05); }
 
-/* FULL-SCREEN SYNCED LYRICS STUDIO */
+/* FULL-SCREEN SYNCED LYRICS STUDIO (WHITE LYRICS) */
 #lyricStudio {
   position:fixed;
   inset:0;
@@ -448,13 +448,14 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 .studio-title {
   font-size:calc(18px * var(--font-scale));
   font-weight:900;
+  color:#ffffff;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
 .studio-sub {
   font-size:calc(12px * var(--font-scale));
-  color:var(--mut);
+  color:rgba(255,255,255,.72);
   margin-top:2px;
   white-space:nowrap;
   overflow:hidden;
@@ -479,7 +480,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 .offset-pill {
   font-size:calc(11px * var(--font-scale));
   font-weight:800;
-  color:var(--accent);
+  color:#ffffff;
   min-width:44px;
   text-align:center;
 }
@@ -501,7 +502,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   font-size:calc(20px * var(--font-scale));
   font-weight:700;
   line-height:1.45;
-  color:var(--mut);
+  color:#ffffff;
   opacity:.55;
   padding:8px 12px;
   border-radius:14px;
@@ -511,7 +512,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 }
 .s-line:hover {
   opacity:.88;
-  background:rgba(var(--rgb),.08);
+  background:rgba(255,255,255,.06);
 }
 .s-line.past {
   opacity:.38;
@@ -519,22 +520,22 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 .s-line.active {
   font-size:calc(27px * var(--font-scale));
   font-weight:900;
-  color:var(--accent);
+  color:#ffffff;
   opacity:1;
-  background:rgba(var(--rgb),.14);
-  border:1px solid rgba(var(--rgb),.34);
-  box-shadow:0 8px 26px rgba(var(--rgb),.22);
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
   transform:scale(1.02);
 }
-.s-line.active .s-line-text {
-  color:var(--accent);
+.s-line .s-line-text {
+  color:#ffffff;
 }
 .s-line .s-ts {
   display:inline-block;
   font-size:calc(11px * var(--font-scale));
   font-weight:800;
-  color:var(--accent);
-  background:rgba(var(--rgb),.16);
+  color:#ffffff;
+  background:rgba(255,255,255,.16);
   padding:2px 7px;
   border-radius:999px;
   margin-right:8px;
@@ -542,7 +543,8 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 }
 .studio-empty {
   text-align:center;
-  color:var(--mut);
+  color:#ffffff;
+  opacity:.75;
   font-size:calc(15px * var(--font-scale));
   line-height:1.6;
   padding:30px 12px;
@@ -590,7 +592,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   align-items:center;
   gap:8px;
   font-size:calc(11px * var(--font-scale));
-  color:var(--mut);
+  color:#ffffff;
   margin-bottom:10px;
 }
 
@@ -3008,7 +3010,7 @@ function speakDj(text, onDone) {
       }
     }, 250);
 
-    const maxWait = Math.min(12000, Math.max(2400, text.length * 95));
+    const maxWait = Math.min(18000, Math.max(4500, text.length * 140));
     setTimeout(finish, maxWait);
 
     try {
@@ -3507,10 +3509,10 @@ function startHybridVoiceDj(targetSearchBar = false, inheritedWasPlaying = null)
     sessionGreeted = true;
     const greeting = getTimeBasedGreeting();
     $("rvdj-heard").textContent = "✦ Welcome to Rishi Music";
-    showDjCard(5000);
+    showDjCard(6500);
     speakDj(greeting, () => {
       if (navigator.onLine && SR) {
-        setTimeout(() => startHybridVoiceDj(false, wasPlaying), 300);
+        setTimeout(() => startHybridVoiceDj(false, wasPlaying), 350);
       } else if (wasPlaying) {
         play();
       }
