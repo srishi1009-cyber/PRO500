@@ -198,10 +198,11 @@ button,select,input,textarea { font:inherit; color:inherit; }
 
 .btn.pri {
   background:linear-gradient(135deg, var(--accent), var(--accent2));
-  color:#041017;
+  color:var(--bg);
   font-weight:900;
   border:0;
   box-shadow:0 5px 18px rgba(var(--rgb),.32);
+  text-shadow:0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .ic { width:40px; height:40px; padding:0; font-size:calc(18px * var(--font-scale)); flex:none; }
@@ -417,7 +418,7 @@ body.compact #dock .sub, body.compact #prog { display:none; }
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
-  background:linear-gradient(135deg, var(--text), var(--accent));
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
@@ -443,6 +444,10 @@ body.compact #dock .sub, body.compact #prog { display:none; }
 #liveLyricBar:hover { box-shadow:0 0 12px rgba(var(--rgb),.25); }
 #liveLyricBar:active { transform:scale(.98); }
 #liveLyricBar .lyric-txt {
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:900;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -568,7 +573,7 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   font-size:calc(20px * var(--font-scale));
   font-weight:700;
   line-height:1.45;
-  color:var(--mut);
+  color:rgba(var(--rgb), 0.55);
   opacity:.52;
   padding:8px 12px;
   border-radius:14px;
@@ -745,8 +750,15 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   background:rgba(250,204,21,.18);
   color:#eab308;
 }
-#rvdj-heard { color:var(--mut); font-style:italic; overflow-wrap:anywhere; }
-#rvdj-reply { color:var(--text); font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+#rvdj-heard { color:rgba(var(--rgb), 0.78); font-style:italic; overflow-wrap:anywhere; }
+#rvdj-reply {
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:800;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
 
 #rvdj-fab {
   pointer-events:auto;
@@ -891,6 +903,12 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   display:flex;
   align-items:center;
   justify-content:center;
+}
+#settingsLiveLyric {
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:900;
 }
 .lyrics-scroll-box {
   max-height:130px;
