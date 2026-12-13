@@ -27,8 +27,6 @@
   --mut:#8eb2b8;
   --glass:rgba(12,19,29,.88);
   --line:rgba(0,212,255,.15);
-  --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-expo:cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme=light] {
@@ -63,12 +61,10 @@ body {
   font:15px system-ui,-apple-system,"Noto Sans Tamil",sans-serif;
   padding:0 14px 205px;
   overflow-x:hidden;
-  transition:background .35s var(--ease-expo), color .35s var(--ease-expo);
+  transition:background .25s,color .25s;
 }
 
-/* =========================================================
-   ADVANCED CINEMATIC SPLASH & MULTI-LAYER ENTRANCE
-   ========================================================= */
+/* SINGLE-SCREEN SPOTIFY / INSTAGRAM / WHATSAPP SPLASH */
 #appSplash {
   position:fixed;
   inset:0;
@@ -78,192 +74,78 @@ body {
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:22px;
-  perspective:900px;
-  overflow:hidden;
+  gap:16px;
   transition:
-    opacity 0.65s var(--ease-expo),
-    transform 0.75s var(--ease-expo),
-    filter 0.65s var(--ease-expo);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-#appSplash::before {
-  content:"";
-  position:absolute;
-  width:340px;
-  height:340px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(var(--rgb),0.28) 0%, rgba(24,255,138,0.12) 45%, transparent 72%);
-  filter:blur(28px);
-  animation:ambientAura 2.4s ease-in-out infinite alternate;
-  pointer-events:none;
-}
-
 #appSplash.hide {
   opacity:0;
-  transform:scale(1.12) translateY(-18px);
-  filter:blur(10px);
+  transform:scale(1.05);
   pointer-events:none;
 }
 
-.splash-orb {
-  position:relative;
+.splash-icon-wrap {
   width:96px;
   height:96px;
+  border-radius:26px;
+  overflow:hidden;
   display:grid;
   place-items:center;
-  animation:orbEntrance 0.85s var(--ease-spring) both;
+  box-shadow:0 12px 32px rgba(var(--rgb), 0.32);
+  animation:igWhatsAppPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.splash-icon-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
-.splash-ring {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  padding:3px;
-  background:conic-gradient(from 0deg, var(--accent), var(--accent2), transparent 65%, var(--accent));
-  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  animation:spinRing 2.2s linear infinite;
-}
-
-.splash-ring-outer {
-  position:absolute;
-  inset:-10px;
-  border-radius:50%;
-  border:1px solid rgba(var(--rgb),0.28);
-  animation:ripplePulse 1.8s var(--ease-expo) infinite;
-}
-
-.splash-note {
-  font-size:40px;
-  background:linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 16px rgba(var(--rgb),0.65));
-  animation:noteFloat 1.6s ease-in-out infinite alternate;
-}
-
-.splash-logo {
-  font-size:31px;
+.splash-title {
+  font-size:24px;
   font-weight:900;
-  letter-spacing:1.2px;
+  letter-spacing:1px;
   display:flex;
   align-items:center;
-  gap:9px;
-  transform-style:preserve-3d;
-  animation:splash3DReveal 0.8s 0.12s var(--ease-expo) both;
+  gap:7px;
+  animation:spotifyGlideUp 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.splash-sub {
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3.2px;
-  text-transform:uppercase;
-  color:var(--mut);
-  animation:fadeSlideUp 0.7s 0.25s var(--ease-expo) both;
-}
-
-.splash-bars {
-  display:flex;
-  align-items:flex-end;
-  gap:5px;
-  height:22px;
-  animation:fadeSlideUp 0.7s 0.32s var(--ease-expo) both;
-}
-.splash-bars span {
-  width:4px;
-  border-radius:99px;
-  background:linear-gradient(to top, var(--accent), var(--accent2));
-  animation:eqBounce 0.85s ease-in-out infinite;
-}
-.splash-bars span:nth-child(2) { animation-delay:0.14s; }
-.splash-bars span:nth-child(3) { animation-delay:0.28s; }
-.splash-bars span:nth-child(4) { animation-delay:0.42s; }
-.splash-bars span:nth-child(5) { animation-delay:0.56s; }
-
-@keyframes ambientAura {
-  0% { transform:scale(0.9); opacity:0.65; }
-  100% { transform:scale(1.18); opacity:1; }
-}
-@keyframes spinRing {
-  to { transform:rotate(360deg); }
-}
-@keyframes ripplePulse {
-  0% { transform:scale(0.92); opacity:0.8; }
-  100% { transform:scale(1.32); opacity:0; }
-}
-@keyframes orbEntrance {
-  0% { opacity:0; transform:scale(0.4) rotate(-25deg); }
-  100% { opacity:1; transform:scale(1) rotate(0deg); }
-}
-@keyframes noteFloat {
-  0% { transform:translateY(2px) scale(0.97); }
-  100% { transform:translateY(-4px) scale(1.04); }
-}
-@keyframes splash3DReveal {
-  0% { opacity:0; transform:rotateX(38deg) translateY(22px) scale(0.9); filter:blur(6px); }
-  100% { opacity:1; transform:rotateX(0deg) translateY(0) scale(1); filter:blur(0); }
-}
-@keyframes fadeSlideUp {
-  0% { opacity:0; transform:translateY(14px); }
-  100% { opacity:1; transform:translateY(0); }
-}
-@keyframes eqBounce {
-  0%, 100% { height:5px; opacity:0.45; }
-  50% { height:22px; opacity:1; }
-}
-
-/* Staggered UI Choreography after Splash */
-body.app-loading header {
-  opacity:0;
-  transform:translateY(-22px);
-}
-body.app-loading #list {
-  opacity:0;
-  transform:translateY(24px) scale(0.98);
-}
-body.app-loading #dock {
-  opacity:0;
-  transform:translateY(110%);
-}
-body.app-loading #rvdj-widget {
-  opacity:0;
-  transform:scale(0.5) translateY(20px);
-}
-
-header {
-  transition:opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo);
-}
-#list {
-  transition:opacity 0.6s 0.08s var(--ease-expo), transform 0.6s 0.08s var(--ease-expo);
-}
-#dock {
-  transition:
-    transform 0.65s 0.14s var(--ease-expo),
-    opacity 0.55s 0.14s var(--ease-expo),
-    padding 0.3s var(--ease-expo),
-    box-shadow 0.4s ease;
-}
-#rvdj-widget {
-  transition:opacity 0.55s 0.25s var(--ease-spring), transform 0.55s 0.25s var(--ease-spring);
-}
-
-/* Staggered Card Wave Reveal */
-@keyframes cardWaveIn {
+@keyframes igWhatsAppPop {
   0% {
     opacity:0;
-    transform:translateY(18px) scale(0.96);
+    transform:scale(0.84);
+  }
+  70% {
+    opacity:1;
+    transform:scale(1.03);
   }
   100% {
     opacity:1;
-    transform:translateY(0) scale(1);
+    transform:scale(1);
   }
 }
 
-.tc.reveal {
-  animation:cardWaveIn 0.48s var(--ease-expo) backwards;
-  animation-delay:calc(var(--stagger, 0) * 32ms);
+@keyframes spotifyGlideUp {
+  0% {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+body.app-loading header,
+body.app-loading #list,
+body.app-loading #dock {
+  opacity:0;
+  transform:translateY(12px);
+}
+header, #list, #dock {
+  transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 header {
@@ -300,7 +182,7 @@ h1 {
   background:linear-gradient(135deg, var(--accent), var(--accent2));
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 12px rgba(var(--rgb),.4));
+  filter:drop-shadow(0 0 12px rgba(var(--rgb),.35));
 }
 
 button,select,input,textarea { font:inherit; color:var(--text); }
@@ -315,11 +197,7 @@ button,select,input,textarea { font:inherit; color:var(--text); }
   border-radius:999px;
   padding:9px 15px;
   cursor:pointer;
-  transition:
-    transform 0.22s var(--ease-spring),
-    background 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+  transition:transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .btn.pri {
@@ -327,11 +205,11 @@ button,select,input,textarea { font:inherit; color:var(--text); }
   color:#041017;
   font-weight:900;
   border:0;
-  box-shadow:0 5px 18px rgba(var(--rgb),.32);
+  box-shadow:0 5px 18px rgba(var(--rgb),.28);
 }
 
 .ic { width:40px; height:40px; padding:0; font-size:18px; flex:none; }
-.btn:active { transform:scale(.91); }
+.btn:active { transform:scale(.95); }
 
 .import-btn {
   background:linear-gradient(135deg, var(--accent), var(--accent2));
@@ -342,13 +220,11 @@ button,select,input,textarea { font:inherit; color:var(--text); }
   font-size:13px;
   font-weight:900;
   white-space:nowrap;
-  box-shadow:0 5px 16px rgba(var(--rgb),.3);
+  box-shadow:0 5px 16px rgba(var(--rgb),.28);
   cursor:pointer;
   min-width:88px;
-  transition:transform 0.22s var(--ease-spring), opacity 0.2s ease, box-shadow 0.25s ease;
+  transition:transform 0.15s ease, opacity 0.2s ease;
 }
-.import-btn:hover { box-shadow:0 7px 22px rgba(var(--rgb),.45); transform:translateY(-1px); }
-.import-btn:active { transform:scale(.94); }
 .import-btn:disabled { opacity:.6; }
 
 .search {
@@ -360,12 +236,11 @@ button,select,input,textarea { font:inherit; color:var(--text); }
   border:1px solid var(--line);
   padding:0 5px 0 13px;
   align-items:center;
-  transition:border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-expo);
+  transition:border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .search:focus-within {
   border-color:var(--accent);
-  box-shadow:0 0 16px rgba(var(--rgb),.24);
-  transform:translateY(-1px);
+  box-shadow:0 0 12px rgba(var(--rgb),.2);
 }
 .search input {
   flex:1;
@@ -404,7 +279,6 @@ select:focus { border-color:var(--accent); outline:none; }
   background:rgba(var(--rgb),.18);
   border-color:var(--accent);
   color:var(--accent);
-  transform:translateY(-1px);
 }
 
 /* SPOTIFY-STYLE QUEUE BAR */
@@ -419,7 +293,6 @@ select:focus { border-color:var(--accent); outline:none; }
   background:linear-gradient(135deg, rgba(var(--rgb),.16), rgba(24,255,138,.12));
   border:1px solid rgba(var(--rgb),.38);
   box-shadow:0 6px 22px rgba(0,0,0,.28);
-  animation:fadeSlideUp 0.35s var(--ease-expo) both;
 }
 #queueHeaderBar.show { display:flex; }
 
@@ -437,6 +310,7 @@ select:focus { border-color:var(--accent); outline:none; }
   flex-direction:column;
   gap:9px;
   margin-top:10px;
+  transition:opacity 0.25s ease, transform 0.25s ease;
 }
 #list.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 
@@ -449,29 +323,20 @@ select:focus { border-color:var(--accent); outline:none; }
   align-items:center;
   gap:10px;
   min-width:0;
-  transition:
-    transform 0.28s var(--ease-expo),
-    border-color 0.25s ease,
-    box-shadow 0.28s ease,
-    background 0.25s ease;
+  transition:transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.2s ease;
 }
 .tc:hover {
   transform:translateY(-2px);
-  border-color:rgba(var(--rgb),.45);
-  box-shadow:0 8px 22px rgba(0,0,0,.22);
+  border-color:rgba(var(--rgb),.4);
 }
-.tc.active {
-  border-color:var(--accent);
-  box-shadow:0 0 22px rgba(var(--rgb),.28);
-  background:linear-gradient(135deg, rgba(var(--rgb),.10), rgba(24,255,138,.05));
-}
+.tc.active { border-color:var(--accent); box-shadow:0 0 18px rgba(var(--rgb),.25); }
 .tc.played { border-color:rgba(24,255,138,.35); }
 .tc.q-item { touch-action: none; user-select: none; }
 .tc.dragging {
-  opacity:0.94;
+  opacity:0.92;
   transform:scale(1.03);
   border-color:var(--accent);
-  box-shadow:0 16px 36px rgba(var(--rgb),.45);
+  box-shadow:0 14px 32px rgba(var(--rgb),.45);
   z-index:10;
 }
 .grid .tc { flex-direction:column; align-items:stretch; text-align:center; }
@@ -499,17 +364,9 @@ select:focus { border-color:var(--accent); outline:none; }
   font-weight:900;
   flex:none;
   font-size:21px;
-  transition:transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
+  transition:transform 0.3s ease;
 }
-.tc:hover .art { transform:scale(1.07) rotate(-3deg); }
-.tc.active .art {
-  animation:activeBadgePulse 2s ease-in-out infinite;
-}
-@keyframes activeBadgePulse {
-  0%, 100% { box-shadow:0 0 0 0 rgba(var(--rgb),.55); }
-  50% { box-shadow:0 0 16px 3px rgba(var(--rgb),.4); }
-}
-
+.tc:hover .art { transform:scale(1.05); }
 .grid .art { width:100%; height:95px; font-size:32px; }
 body.noart .art { display:none; }
 
@@ -520,8 +377,8 @@ body.noart .art { display:none; }
 
 .acts { display:flex; gap:4px; justify-content:center; align-items:center; flex:none; }
 .acts .btn { width:31px; height:31px; padding:0; font-size:13px; }
-.fav { color:#ff4d6d; transition:transform 0.25s var(--ease-spring); }
-.fav:active { transform:scale(1.3); }
+.fav { color:#ff4d6d; transition:transform 0.2s ease; }
+.fav:active { transform:scale(1.2); }
 .qbtn { color:var(--accent); font-weight:900; }
 
 /* BOTTOM PLAYER + LIVE LYRICS */
@@ -531,18 +388,14 @@ body.noart .art { display:none; }
   right:10px;
   bottom:calc(10px + env(safe-area-inset-bottom));
   background:var(--glass);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   border:1px solid var(--line);
   border-radius:24px;
   padding:12px 14px;
   z-index:6;
-  box-shadow:0 10px 34px rgba(0,0,0,.42);
-}
-
-body.playing #dock {
-  border-color:rgba(var(--rgb),.35);
-  box-shadow:0 10px 36px rgba(0,0,0,.45), 0 0 24px rgba(var(--rgb),.16);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  transition:transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.compact #dock { padding:7px 12px; }
@@ -559,17 +412,17 @@ body.compact #dock .sub, body.compact #prog { display:none; }
   margin:6px 0 4px;
   padding:8px 12px;
   border-radius:12px;
-  background:rgba(var(--rgb),.14);
-  border:1px solid rgba(var(--rgb),.3);
+  background:rgba(var(--rgb),.16);
+  border:1px solid rgba(var(--rgb),.32);
   color:var(--accent);
   font-size:13px;
   font-weight:800;
   text-align:center;
   cursor:pointer;
-  transition:transform .2s var(--ease-spring), background .25s ease, box-shadow 0.25s ease;
+  transition:transform .15s ease, background .2s ease, box-shadow 0.2s ease;
 }
-#liveLyricBar:hover { box-shadow:0 0 14px rgba(var(--rgb),.28); }
-#liveLyricBar:active { transform:scale(.97); }
+#liveLyricBar:hover { box-shadow:0 0 12px rgba(var(--rgb),.25); }
+#liveLyricBar:active { transform:scale(.98); }
 #liveLyricBar .lyric-txt {
   white-space:nowrap;
   overflow:hidden;
@@ -591,45 +444,38 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 
 .ctl { display:flex; justify-content:center; align-items:center; gap:10px; }
 .ctl .on { color:var(--accent); border-color:var(--accent); }
-.play { width:52px; height:52px; font-size:21px; transition:transform 0.25s var(--ease-spring), box-shadow 0.25s ease; }
-.play:hover { transform:scale(1.07); box-shadow:0 8px 24px rgba(var(--rgb),.45); }
+.play { width:52px; height:52px; font-size:21px; transition:transform 0.2s ease, box-shadow 0.2s ease; }
+.play:hover { transform:scale(1.05); }
 
 /* FULL-SCREEN SYNCED LYRICS STUDIO */
 #lyricStudio {
   position:fixed;
   inset:0;
   z-index:25;
-  display:flex;
+  display:none;
   flex-direction:column;
   background:var(--bg);
   padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
   overflow:hidden;
   opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateY(32px) scale(0.96);
-  transition:
-    opacity 0.38s var(--ease-expo),
-    transform 0.42s var(--ease-expo),
-    visibility 0.42s;
+  transform:scale(0.97);
+  transition:opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #lyricStudio.open {
+  display:flex;
   opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transform:translateY(0) scale(1);
+  transform:scale(1);
 }
 
 .studio-glow {
   position:absolute;
   inset:-20%;
   background:
-    radial-gradient(circle at 25% 20%, rgba(var(--rgb),.32), transparent 55%),
+    radial-gradient(circle at 25% 20%, rgba(var(--rgb),.34), transparent 55%),
     radial-gradient(circle at 80% 75%, rgba(24,255,138,.22), transparent 55%);
   filter:blur(48px);
   pointer-events:none;
   z-index:0;
-  animation:ambientAura 5s ease-in-out infinite alternate;
 }
 
 .studio-head,
@@ -704,10 +550,10 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   font-weight:700;
   line-height:1.45;
   color:var(--mut);
-  opacity:.5;
+  opacity:.52;
   padding:8px 12px;
   border-radius:14px;
-  transition:transform .32s var(--ease-expo), opacity .3s ease, color .3s ease, background .3s ease;
+  transition:transform .25s cubic-bezier(0.4, 0, 0.2, 1), opacity .25s ease, color .25s ease, background .25s ease;
   cursor:pointer;
   user-select:none;
 }
@@ -716,17 +562,17 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   background:rgba(var(--rgb),.08);
 }
 .s-line.past {
-  opacity:.34;
+  opacity:.36;
 }
 .s-line.active {
   font-size:27px;
   font-weight:900;
+  color:var(--text);
   opacity:1;
-  background:rgba(var(--rgb),.14);
+  background:rgba(var(--rgb),.16);
   border:1px solid rgba(var(--rgb),.32);
   box-shadow:0 8px 26px rgba(var(--rgb),.22);
-  transform:scale(1.03);
-  color:var(--text);
+  transform:scale(1.02);
 }
 .s-line .s-ts {
   display:inline-block;
@@ -754,9 +600,9 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
   padding:12px;
   margin-bottom:8px;
   cursor:pointer;
-  transition:border-color .2s ease, transform .22s var(--ease-spring), box-shadow 0.2s ease;
+  transition:border-color .2s ease, transform .2s ease, box-shadow 0.2s ease;
 }
-.lyric-cand:active { transform:scale(.97); }
+.lyric-cand:active { transform:scale(.98); }
 .lyric-cand:hover { border-color:var(--accent); box-shadow:0 4px 16px rgba(var(--rgb),.15); }
 .lyric-cand-top {
   display:flex;
@@ -808,8 +654,8 @@ input[type=range] { accent-color:var(--accent); flex:1; width:100%; cursor:point
 body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
 
 #rvdj-card {
-  pointer-events:none;
-  display:flex;
+  pointer-events:auto;
+  display:none;
   flex-direction:column;
   gap:4px;
   min-width:225px;
@@ -824,18 +670,13 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   color:var(--text);
   font-size:12px;
   opacity:0;
-  visibility:hidden;
-  transform:translateX(14px) scale(0.92);
-  transition:
-    opacity 0.28s var(--ease-expo),
-    transform 0.32s var(--ease-spring),
-    visibility 0.32s;
+  transform:translateY(8px) scale(0.96);
+  transition:opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #rvdj-card.open {
-  pointer-events:auto;
+  display:flex;
   opacity:1;
-  visibility:visible;
-  transform:translateX(0) scale(1);
+  transform:translateY(0) scale(1);
 }
 
 .rvdj-head {
@@ -898,7 +739,7 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   cursor:pointer;
   flex:none;
   box-shadow:0 6px 20px rgba(var(--rgb),.45),inset 0 0 12px rgba(var(--rgb),.25);
-  transition:transform .28s var(--ease-spring), box-shadow .28s ease;
+  transition:transform .25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .25s ease;
 }
 #rvdj-fab svg {
   width:26px;
@@ -907,7 +748,7 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   filter:drop-shadow(0 0 5px rgba(var(--rgb),.85));
 }
 #rvdj-fab:hover {
-  transform:scale(1.1);
+  transform:scale(1.08);
   box-shadow:0 8px 28px rgba(var(--rgb),.7),inset 0 0 14px rgba(var(--rgb),.35);
 }
 #rvdj-fab:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -923,27 +764,24 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   #rvdj-widget.listening #rvdj-fab { animation:none; }
 }
 
-/* MODALS WITH SMOOTH SHEET / SPRING TRANSITIONS */
+/* MODALS */
 .modal {
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.68);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  display:flex;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  display:none;
   align-items:flex-end;
   justify-content:center;
   z-index:30;
   padding:10px;
   opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity 0.3s var(--ease-expo), visibility 0.3s;
+  transition:opacity 0.25s ease;
 }
 .modal.open {
+  display:flex;
   opacity:1;
-  visibility:visible;
-  pointer-events:auto;
 }
 
 .panel {
@@ -957,11 +795,11 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   overflow:auto;
   border-radius:26px 26px 18px 18px;
   padding:19px;
-  transform:translateY(36px) scale(0.96);
-  transition:transform 0.38s var(--ease-expo);
+  transform:translateY(20px);
+  transition:transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .modal.open .panel {
-  transform:translateY(0) scale(1);
+  transform:translateY(0);
 }
 @media(min-width:600px) {
   .modal { align-items:center; }
@@ -991,7 +829,7 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   position:relative;
   cursor:pointer;
   flex:none;
-  transition:background 0.25s ease;
+  transition:background 0.2s ease;
 }
 .sw:checked { background:var(--accent); }
 .sw::after {
@@ -1003,7 +841,7 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
   height:20px;
   border-radius:50%;
   background:white;
-  transition:left 0.28s var(--ease-spring);
+  transition:left 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .sw:checked::after { left:21px; }
 
@@ -1130,18 +968,12 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
 <body class="app-loading">
 
 <div id="appSplash" aria-hidden="true">
-  <div class="splash-orb">
-    <div class="splash-ring-outer"></div>
-    <div class="splash-ring"></div>
-    <span class="splash-note">♬</span>
+  <div class="splash-icon-wrap">
+    <img src="./icon-512.png" alt="Rishi Music Icon">
   </div>
-  <div class="splash-logo">
+  <div class="splash-title">
     <span class="brand-rishi">RISHI</span>
     <span class="brand-music">MUSIC</span>
-  </div>
-  <div class="splash-sub">STUDIO AUDIO EXPERIENCE</div>
-  <div class="splash-bars">
-    <span></span><span></span><span></span><span></span><span></span>
   </div>
 </div>
 
@@ -2219,7 +2051,7 @@ $("fetchLyricsNowBtn").onclick = () => {
   if (tracks[cur]) fetchLyricsAutomatically(tracks[cur], true);
 };
 
-/* 8. LIBRARY & SPOTIFY-STYLE QUEUE RENDERING WITH WAVE STAGGER & DRAG REORDERING */
+/* 8. LIBRARY & SPOTIFY-STYLE QUEUE RENDERING WITH TOUCH/DRAG REORDERING */
 function compute() {
   const rawQ = $("q").value.trim().toLowerCase();
   const cleanQ = normSearch(rawQ);
@@ -2256,7 +2088,7 @@ function compute() {
   view = a;
 }
 
-function card(entry, orderPos = 0, animate = false) {
+function card(entry) {
   const isQueueTab = tab === "queue";
   const i = isQueueTab ? entry.idx : entry;
   const qPos = isQueueTab ? entry.qPos : -1;
@@ -2268,11 +2100,9 @@ function card(entry, orderPos = 0, animate = false) {
 
   const qAttrs = isQueueTab ? `draggable="true" data-qpos="${qPos}" data-qid="${t.id}"` : "";
   const handleHtml = isQueueTab ? `<div class="drag-handle" title="Touch & Drag to reorder">☰</div>` : "";
-  const animClass = animate ? "reveal" : "";
-  const animStyle = animate ? `style="--stagger:${Math.min(orderPos, 14)}"` : "";
 
   return `
-    <div class="tc ${animClass} ${isQueueTab ? "q-item" : ""} ${on ? "active" : ""} ${played ? "played" : ""}" ${animStyle} ${qAttrs}>
+    <div class="tc ${isQueueTab ? "q-item" : ""} ${on ? "active" : ""} ${played ? "played" : ""}" ${qAttrs}>
       ${handleHtml}
       <div class="art">${isQueueTab ? "#" + (qPos + 1) : "♬"}</div>
       <div class="tx">
@@ -2294,7 +2124,7 @@ function card(entry, orderPos = 0, animate = false) {
   `;
 }
 
-function renderSpotifyQueueView(animate = false) {
+function renderSpotifyQueueView() {
   const L = $("list");
   let html = "";
 
@@ -2302,7 +2132,7 @@ function renderSpotifyQueueView(animate = false) {
     const t = tracks[cur];
     html += `<div class="queue-section-title">Now Playing</div>`;
     html += `
-      <div class="tc ${animate ? "reveal" : ""} active" style="--stagger:0">
+      <div class="tc active">
         <div class="art">▶</div>
         <div class="tx">
           <div class="nm">${esc(t.title)}</div>
@@ -2319,7 +2149,7 @@ function renderSpotifyQueueView(animate = false) {
   if (!view.length) {
     html += `<div class="empty" style="padding:24px 0">Your queue is empty.<br>Tap <b>➕</b> near ♥ on any song or say <b>"Queue [song name]"</b>.</div>`;
   } else {
-    html += view.map((item, idx) => card(item, idx + 1, animate)).join("");
+    html += view.map(card).join("");
   }
 
   L.innerHTML = html;
@@ -2391,16 +2221,13 @@ function initQueueTouchAndDrag() {
   });
 }
 
-function more(n = 40, animate = false) {
+function more(n = 40) {
   const e = Math.min(shown + n, view.length);
-  $("list").insertAdjacentHTML(
-    "beforeend",
-    view.slice(shown, e).map((entry, idx) => card(entry, idx, animate)).join("")
-  );
+  $("list").insertAdjacentHTML("beforeend", view.slice(shown, e).map(card).join(""));
   shown = e;
 }
 
-function render(animate = true) {
+function render() {
   compute();
   updateQueueUI();
   const L = $("list");
@@ -2408,7 +2235,7 @@ function render(animate = true) {
   shown = 0;
 
   if (tab === "queue") {
-    renderSpotifyQueueView(animate);
+    renderSpotifyQueueView();
     return;
   }
 
@@ -2417,7 +2244,7 @@ function render(animate = true) {
   } else if (!view.length) {
     L.innerHTML = '<div class="empty">Nothing here yet.</div>';
   } else {
-    more(40, animate);
+    more();
   }
 }
 
@@ -2427,18 +2254,18 @@ function refresh() {
   compute();
   updateQueueUI();
   if (tab === "queue") {
-    renderSpotifyQueueView(false);
+    renderSpotifyQueueView();
     scrollTo(0, y);
     return;
   }
   $("list").innerHTML = "";
   shown = 0;
-  if (view.length) more(Math.max(n, 40), false);
+  if (view.length) more(Math.max(n, 40));
   scrollTo(0, y);
 }
 
 addEventListener("scroll", () => {
-  if (tab !== "queue" && innerHeight + scrollY >= document.body.offsetHeight - 500 && shown < view.length) more(40, true);
+  if (tab !== "queue" && innerHeight + scrollY >= document.body.offsetHeight - 500 && shown < view.length) more();
 });
 
 function dirs() {
@@ -2461,15 +2288,29 @@ $("tabs").onclick = e => {
   if (!b) return;
   tab = b.dataset.t;
   [...$("tabs").children].forEach(x => x.classList.toggle("on", x === b));
-  render(true);
+  const listEl = $("list");
+  listEl.style.opacity = "0";
+  listEl.style.transform = "translateY(6px)";
+  setTimeout(() => {
+    render();
+    listEl.style.opacity = "1";
+    listEl.style.transform = "translateY(0)";
+  }, 150);
 };
 
-$("q").oninput = () => render(false);
-$("dir").onchange = () => render(true);
+$("q").oninput = render;
+$("dir").onchange = render;
 $("viewBtn").onclick = () => {
   const newView = st.view === "grid" ? "list" : "grid";
   set({ view: newView });
-  render(true);
+  const listEl = $("list");
+  listEl.style.opacity = "0";
+  listEl.style.transform = "scale(0.98)";
+  setTimeout(() => {
+    render();
+    listEl.style.opacity = "1";
+    listEl.style.transform = "scale(1)";
+  }, 150);
 };
 
 /* 9. PLAYBACK ENGINE WITH ROBUST BACKGROUND-PLAY & 1-CLICK AIRPODS MEDIA SESSION */
@@ -2706,7 +2547,6 @@ function syncIcons() {
   const icon = au.paused ? "▶" : "❚❚";
   $("play").textContent = icon;
   $("studioPlay").textContent = icon;
-  document.body.classList.toggle("playing", !au.paused);
   if ("mediaSession" in navigator) {
     navigator.mediaSession.playbackState = au.paused ? "paused" : "playing";
   }
@@ -2983,7 +2823,7 @@ $("list").onclick = async e => {
   } else if (a === "fav") {
     favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
     jset("rishi_favs", favs);
-    tab === "fav" ? render(true) : refresh();
+    tab === "fav" ? render() : refresh();
   } else if (a === "edit") {
     const t = tracks.find(x => x.id === id);
     if (!t) return;
@@ -3011,7 +2851,7 @@ $("list").onclick = async e => {
     jset("rishi_favs", favs);
     jset("rishi_lyrics_v1", lyricsMap);
     dirs();
-    render(true);
+    render();
   }
 };
 
@@ -3038,7 +2878,7 @@ $("cleanDupesBtn").onclick = async () => {
     }
   }
   dirs();
-  render(true);
+  render();
   $("cnt").textContent = tracks.length;
   alert(`Removed ${dupes.length} duplicate song(s).`);
 };
@@ -3064,7 +2904,7 @@ $("saveEdit").onclick = async () => {
   $("editModal").classList.remove("open");
   editingId = null;
   dirs();
-  render(true);
+  render();
 };
 
 $("imp").onclick = () => { $("files").value = ""; $("files").click(); };
@@ -3090,7 +2930,7 @@ $("files").onchange = async e => {
   $("imp").disabled = false;
   $("imp").textContent = "＋ Import";
   dirs();
-  render(true);
+  render();
 };
 
 /* 11. RELIABLE DUAL-MODE VOICE DJ (GREETING, QUEUEING, TIME & Q&A) */
@@ -3472,7 +3312,7 @@ async function handleAdvancedOnlineCommand(alts, wasPlaying = false) {
     if (matches.length) {
       const target = tracks[matches[0].idx];
       addToManualQueue(target.id);
-      if (tab === "queue") render(true);
+      if (tab === "queue") render();
       speakDj(
         isTa
           ? `${cleanDisplay(target.title)} பாடல் வரிசையில் சேர்க்கப்பட்டது.`
@@ -3741,7 +3581,7 @@ function startHybridVoiceDj(targetSearchBar = false, inheritedWasPlaying = null)
 
     if (targetSearchBar) {
       $("q").value = tamilToEnglishPhonetic(finalAlts[0] || "");
-      render(true);
+      render();
       if (wasPlaying) play();
     } else {
       $("rvdj-heard").textContent = `You said: "${finalAlts[0]}"`;
@@ -3800,7 +3640,7 @@ const bind = (id, key, conv = x => x, evt = "change") => {
   $(id).addEventListener(evt, () => {
     const el = $(id);
     set({ [key]: conv(el.type === "checkbox" ? el.checked : el.value) });
-    if (["sort", "view"].includes(key)) render(true);
+    if (["sort", "view"].includes(key)) render();
     if (key === "autoLyrics" && st.autoLyrics && tracks[cur]) fetchLyricsAutomatically(tracks[cur]);
     sync();
   });
@@ -3950,7 +3790,7 @@ backupFileInput.onchange = async e => {
     preview(st.accent);
     refreshStatsCard();
     updateSyncedLyrics(true);
-    render(true);
+    render();
     alert("Backup restored! Your settings, favourites, play counts, and saved lyrics have been loaded.");
   } catch (_) {
     alert("Invalid backup file. Please select a valid rishi-music-backup.json file.");
@@ -4039,7 +3879,7 @@ function dismissSplash() {
   document.body.classList.remove("app-loading");
   if (!sp) return;
   sp.classList.add("hide");
-  setTimeout(() => sp.remove(), 700);
+  setTimeout(() => sp.remove(), 550);
 }
 
 apply();
@@ -4050,7 +3890,7 @@ initDB().then(async () => {
   tracks = await allMeta();
   saveManualQueue();
   dirs();
-  render(true);
+  render();
   const p = jget("rishi_pos", null);
   if (st.remember && p) {
     const i = tracks.findIndex(t => t.id === p.id);
