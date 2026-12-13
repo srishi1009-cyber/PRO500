@@ -63,6 +63,70 @@ body {
   transition:background .25s,color .25s;
 }
 
+/* APP LAUNCH SPLASH & ENTRANCE TRANSITION */
+#appSplash {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at 50% 42%, rgba(var(--rgb),0.25), var(--bg) 70%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  transition:opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#appSplash.hide {
+  opacity:0;
+  transform:scale(1.06);
+  pointer-events:none;
+}
+.splash-logo {
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:0.6px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  animation:splashPop 0.65s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.splash-bars {
+  display:flex;
+  align-items:flex-end;
+  gap:4px;
+  height:20px;
+}
+.splash-bars span {
+  width:4px;
+  border-radius:99px;
+  background:var(--accent);
+  animation:eqBounce 0.85s ease-in-out infinite;
+}
+.splash-bars span:nth-child(2) { animation-delay:0.15s; }
+.splash-bars span:nth-child(3) { animation-delay:0.3s; }
+.splash-bars span:nth-child(4) { animation-delay:0.45s; }
+
+@keyframes splashPop {
+  0% { opacity:0; transform:translateY(14px) scale(0.92); }
+  100% { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes eqBounce {
+  0%, 100% { height:5px; opacity:0.5; }
+  50% { height:20px; opacity:1; }
+}
+
+body.app-loading header,
+body.app-loading #list,
+body.app-loading #dock {
+  opacity:0;
+  transform:translateY(16px);
+}
+header, #list, #dock {
+  transition:opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#list { transition-delay:0.06s; }
+#dock { transition-delay:0.12s; }
+
 header {
   position:sticky;
   top:0;
@@ -303,7 +367,7 @@ body.noart .art { display:none; }
   padding:12px 14px;
   z-index:6;
   box-shadow:0 8px 30px rgba(0,0,0,.35);
-  transition:transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 body.compact #dock { padding:7px 12px; }
@@ -872,7 +936,18 @@ body.compact #rvdj-widget { bottom:calc(90px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 
-<body>
+<body class="app-loading">
+
+<div id="appSplash" aria-hidden="true">
+  <div class="splash-logo">
+    <span class="brand-icon">♬</span>
+    <span class="brand-rishi">RISHI</span>
+    <span class="brand-music">MUSIC</span>
+  </div>
+  <div class="splash-bars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
 
 <header>
   <div class="row">
@@ -2918,7 +2993,6 @@ function speakDj(text, onDone) {
     utter.onend = finish;
     utter.onerror = finish;
 
-    // Chrome bug workaround: resume paused speechSynthesis every 250ms while speaking
     ttsKeepAliveTimer = setInterval(() => {
       if (!window.speechSynthesis.speaking) {
         clearInterval(ttsKeepAliveTimer);
@@ -3117,11 +3191,9 @@ function getTimeBasedGreeting() {
   return ta ? "மாலை வணக்கம்! இசை கேட்கலாமா?" : "Good evening! Ready for some chill tracks?";
 }
 
-/* General Q&A Helper (Time, Date, Library Stats, Queue, Weather/Greeting, Assistant Help) */
 function answerGeneralQuestion(cmd, isTa, wasPlaying) {
   const resumeIfNeeded = () => { if (wasPlaying) play(); };
 
-  // 1. Time
   if (/(what\s*(is|'s)?\s*(the\s*)?time|current\s*time|tell\s*(me\s*)?(the\s*)?time|time\s*now|என்ன\s*நேரம்|மணி\s*என்ன)/.test(cmd)) {
     const now = new Date();
     const timeStr = now.toLocaleTimeString(isTa ? "ta-IN" : "en-US", { hour: "numeric", minute: "2-digit" });
@@ -3130,7 +3202,6 @@ function answerGeneralQuestion(cmd, isTa, wasPlaying) {
     return true;
   }
 
-  // 2. Date / Day
   if (/(what\s*(is|'s)?\s*(today'?s?\s*)?(date|day)|today'?s?\s*date|which\s*day|இன்று\s*என்ன\s*தேதி|என்ன\s*கிழமை)/.test(cmd)) {
     const now = new Date();
     const dateStr = now.toLocaleDateString(isTa ? "ta-IN" : "en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
@@ -3139,7 +3210,6 @@ function answerGeneralQuestion(cmd, isTa, wasPlaying) {
     return true;
   }
 
-  // 3. How many songs / library count
   if (/(how\s*many\s*songs|total\s*songs|library\s*size|song\s*count|எத்தனை\s*பாடல்கள்)/.test(cmd)) {
     speakDj(isTa
       ? `உங்கள் நூலகத்தில் ${tracks.length} பாடல்கள் உள்ளன.`
@@ -3148,7 +3218,6 @@ function answerGeneralQuestion(cmd, isTa, wasPlaying) {
     return true;
   }
 
-  // 4. Queue count / What is next
   if (/(what'?s?\s*in\s*(my\s*)?queue|how\s*many\s*in\s*queue|next\s*in\s*queue|up\s*next)/.test(cmd)) {
     if (!manualQueue.length) {
       speakDj("Your manual queue is currently empty.", resumeIfNeeded);
@@ -3161,7 +3230,6 @@ function answerGeneralQuestion(cmd, isTa, wasPlaying) {
     return true;
   }
 
-  // 5. Top director / Most played
   if (/(top\s*director|favourite\s*director|favorite\s*director|most\s*played)/.test(cmd)) {
     refreshStatsCard();
     const topD = $("statTopDir").textContent;
@@ -3171,7 +3239,6 @@ function answerGeneralQuestion(cmd, isTa, wasPlaying) {
     return true;
   }
 
-  // 6. Greetings & Small Talk ("How are you", "Hello", "Who are you", "What can you do", "Thank you")
   if (/^(hi|hello|hey|vanakkam|வணக்கம்)$/.test(cmd)) {
     speakDj(getTimeBasedGreeting(), resumeIfNeeded);
     showDjCard(4500);
@@ -3205,10 +3272,8 @@ async function handleAdvancedOnlineCommand(alts, wasPlaying = false) {
   const moodTurn = waitingForMood;
   waitingForMood = false;
 
-  // 1. Answer general questions (time, date, stats, small talk)
   if (answerGeneralQuestion(cmd, isTa, wasPlaying)) return;
 
-  // 2. Explicit Queue Command: "queue [song]", "add [song] to queue", "play [song] next"
   const queueIntentRx = /^(queue|enqueue|add\s+to\s+queue|add|வரிசைப்படுத்து)\s+(.+)$|(.+?)\s+(to\s+queue|in\s+queue|next\s+in\s+queue)$/;
   const isQueueCmd = cleanAlts.some(c => queueIntentRx.test(c) && !/(add\s+to\s+fav|favourite|liked)/.test(c));
   if (isQueueCmd) {
@@ -3235,7 +3300,6 @@ async function handleAdvancedOnlineCommand(alts, wasPlaying = false) {
     return;
   }
 
-  // 3. Clear Queue Command
   if (/(clear\s*(the\s*)?queue|empty\s*(the\s*)?queue)/.test(cmd)) {
     clearManualQueue();
     speakDj("Your queue has been cleared.", resumeIfNeeded);
@@ -3434,7 +3498,6 @@ function startHybridVoiceDj(targetSearchBar = false, inheritedWasPlaying = null)
     au.pause();
   }
 
-  // First-click greeting (works online and offline, pauses music cleanly, then listens)
   if (!targetSearchBar && !sessionGreeted) {
     sessionGreeted = true;
     const greeting = getTimeBasedGreeting();
@@ -3785,6 +3848,14 @@ setInterval(() => {
 })();
 
 /* 14. INIT */
+function dismissSplash() {
+  const sp = $("appSplash");
+  document.body.classList.remove("app-loading");
+  if (!sp) return;
+  sp.classList.add("hide");
+  setTimeout(() => sp.remove(), 500);
+}
+
 apply();
 sync();
 registerMediaHandlers();
@@ -3804,8 +3875,10 @@ initDB().then(async () => {
       }, { once: true });
     }
   }
+  setTimeout(dismissSplash, 350);
 }).catch(e => {
   console.error(e);
+  dismissSplash();
   alert("Unable to open your music library. Please don't clear browser storage.");
 });
 </script>
