@@ -1631,11 +1631,8 @@ let recent = jget("rishi_recent", []);
 let lyricsMap = jget("rishi_lyrics_v1", {});
 let lyricOffsets = jget("rishi_lyric_offsets_v1", {});
 
-let dbLoaded = false;
 function saveManualQueue() {
-  if (dbLoaded) {
-    manualQueue = manualQueue.filter(id => tracks.some(t => t.id === id));
-  }
+  manualQueue = manualQueue.filter(id => tracks.some(t => t.id === id));
   jset("rishi_manual_queue_v1", manualQueue);
   updateQueueUI();
   if (cur >= 0 && !au.paused) {
@@ -1648,7 +1645,6 @@ function addToManualQueue(id) {
   if (!id) return;
   manualQueue.push(id);
   saveManualQueue();
-  if (tab === "queue") render();
 }
 
 function removeFromManualQueueAt(qIdx) {
@@ -3878,7 +3874,6 @@ registerMediaHandlers();
 
 initDB().then(async () => {
   tracks = await allMeta();
-  dbLoaded = true;
   saveManualQueue();
   dirs();
   render();
